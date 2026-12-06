@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101f33">
+    <meta name="theme-color" content="#fbfaf7">
     <title>{{ page.title | default: site.title }}{% unless page.url == '/' %} · {{ site.title }}{% endunless %}</title>
     <meta name="description" content="{{ page.description | default: site.description }}">
     <meta name="keywords" content="{{ site.keywords }}">
@@ -15,7 +15,7 @@
     <link rel="icon" href="{{ site.favicon | relative_url }}" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
@@ -24,23 +24,20 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell nav-wrap">
-        <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
-          <span class="wordmark-mark">VB</span>
-          <span>{{ site.title }}</span>
-        </a>
+        <a class="wordmark" href="{{ '/' | relative_url }}">{{ site.title }}</a>
         <nav aria-label="Primary navigation">
           <a href="{{ '/' | relative_url }}#research">Research</a>
           <a href="{{ '/' | relative_url }}#experience">Experience</a>
           <a href="{{ '/notes/' | relative_url }}">Notes</a>
-          <a class="nav-cv" href="{{ site.cv_link | relative_url }}">CV <span aria-hidden="true">↗</span></a>
+          <a href="{{ site.cv_link | relative_url }}">CV</a>
         </nav>
       </div>
     </header>
     <main id="main">{{ content }}</main>
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <p>© {{ 'now' | date: '%Y' }} {{ site.title }}</p>
-        <p>Economics · University of Virginia</p>
+        <p>{{ site.title }} · Department of Economics, University of Virginia</p>
+        <p><a href="mailto:{{ site.uva_email }}">{{ site.uva_email }}</a></p>
       </div>
     </footer>
   </body>

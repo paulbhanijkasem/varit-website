@@ -3,6 +3,7 @@ position: Ph.D. Student in Economics
 affiliation: University of Virginia
 affiliation_link: https://economics.virginia.edu/
 email: bhanijkasemv41@gmail.com
+uva_email: mqz2ea@virginia.edu
 
 url: https://paulbhanijkasem.github.io
 baseurl: /varit-website
@@ -35,10 +36,6 @@ permalink: pretty
 exclude:
   - Gemfile
   - Gemfile.lock
-  - README.md
-  - README_de.md
-  - README_zh_Hans.md
-  - README_zh_Hant.md
-  - LICENSE
   - NOTES_GUIDE.md
-  - html_source_file/
+  - output/
+  - tmp/
