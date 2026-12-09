@@ -4,7 +4,7 @@
   --accent:#232d4b; /* UVA Jefferson Blue */ --orange:#e57200; /* UVA Rotunda Orange: accents only, not small text */
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --sidebar:288px; --topbar:73px;
+  --sidebar:288px; --topbar:73px; --frame:1124px;
 }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; scroll-padding-top:calc(var(--topbar) + 24px); }
@@ -20,17 +20,18 @@ h1,h2,h3,p { margin-top:0; }
 
 /* Top bar: unchanged from the live site, kept in view above both columns */
 .site-header { position:sticky; top:0; z-index:20; height:var(--topbar); background:var(--bg); border-bottom:1px solid var(--rule); }
-.site-header .nav-wrap { width:auto; max-width:calc(var(--sidebar) + 56px + 760px); margin:0; height:72px; display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:24px 0 0 36px; }
+.site-header .nav-wrap { width:auto; max-width:var(--frame); margin:0 auto; height:72px; display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:24px calc(var(--frame) - var(--sidebar) - 56px - 760px) 0 32px; }
 .wordmark { color:var(--accent); font:500 26px/1 var(--serif); letter-spacing:.02em; }
 .wordmark:hover, .wordmark:focus-visible { color:var(--orange); text-decoration:none; }
 .site-header nav { display:flex; align-items:baseline; gap:32px; font:500 18px var(--serif); }
 .site-header nav a { color:var(--ink); }
 .site-header nav a:hover, .site-header nav a:focus-visible, .site-header nav a[aria-current="page"] { color:var(--accent); }
 
-/* Layout: fixed profile panel + scrolling main column */
-.sidebar { position:fixed; inset:var(--topbar) auto 0 0; width:var(--sidebar); overflow-y:auto; background:var(--surface); border-right:1px solid var(--rule); }
+/* Layout: panel + main column, centred together as one block; the panel stays in view while the page scrolls */
+.layout { display:grid; grid-template-columns:var(--sidebar) minmax(0,1fr); max-width:var(--frame); margin:0 auto; }
+.sidebar { position:sticky; top:var(--topbar); align-self:start; height:calc(100vh - var(--topbar)); overflow-y:auto; border-right:1px solid var(--rule); }
 .sidebar-inner { min-height:100%; display:flex; flex-direction:column; align-items:center; padding:40px 32px 28px; text-align:center; }
-.main-col { margin-left:var(--sidebar); min-height:calc(100vh - var(--topbar)); display:flex; flex-direction:column; }
+.main-col { min-height:calc(100vh - var(--topbar)); display:flex; flex-direction:column; }
 .main-col main { flex:1; }
 
 .sidebar-portrait { display:block; width:184px; margin-bottom:22px; border-radius:50%; padding:5px; background:#fff; box-shadow:0 0 0 1px var(--rule), 0 8px 24px rgba(27,31,36,.10); }
@@ -134,7 +135,7 @@ details p { max-width:640px; margin:10px 0 0; padding:12px 14px; background:var(
   :root { --sidebar:248px; }
   .sidebar-inner { padding:32px 24px 24px; }
   .sidebar-portrait { width:156px; }
-  .site-header .nav-wrap { padding-left:28px; max-width:calc(var(--sidebar) + 40px + 100%); padding-right:40px; }
+  .site-header .nav-wrap { padding-left:24px; padding-right:40px; }
   .shell, .site-footer, .note-header, .note-content { width:calc(100% - 80px); margin-left:40px; }
 }
 
@@ -152,7 +153,8 @@ details p { max-width:640px; margin:10px 0 0; padding:12px 14px; background:var(
   .site-header .nav-wrap { height:64px; gap:16px; padding:20px 20px 0; max-width:none; }
   .wordmark { font-size:23px; }
   .site-header nav { gap:20px; font-size:16.5px; }
-  .sidebar { position:static; width:auto; overflow:visible; border-right:0; border-bottom:1px solid var(--rule); }
+  .layout { display:block; }
+  .sidebar { position:static; height:auto; overflow:visible; border-right:0; border-bottom:1px solid var(--rule); background:var(--surface); }
   .sidebar-inner { display:grid; grid-template-columns:84px 1fr; column-gap:18px; align-items:center; padding:24px 20px 22px; text-align:left; }
   .sidebar-portrait { width:84px; margin:0; padding:3px; }
   .sidebar-role { margin-bottom:4px; }
@@ -163,7 +165,7 @@ details p { max-width:640px; margin:10px 0 0; padding:12px 14px; background:var(
   .sidebar-links span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
   .sidebar-links i { font-size:19px; width:auto; }
   .sidebar-links .ai { font-size:21px; }
-    .main-col { margin-left:0; min-height:0; }
+  .main-col { min-height:0; }
   .shell, .site-footer, .note-header, .note-content { width:calc(100% - 40px); margin-left:20px; }
     .block { padding:36px 0; }
   .block-grid { grid-template-columns:1fr; gap:18px; }
