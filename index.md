@@ -4,33 +4,15 @@ title: Varit (Paul) Bhanijkasem
 description: Ph.D. student in Economics at the University of Virginia studying macro-finance, credit markets, and monetary transmission.
 ---
 
-<section class="intro">
-  <div class="shell intro-grid">
-    <div class="intro-copy">
-      <h1>Varit <span>(Paul)</span> Bhanijkasem</h1>
-      <p class="role">Ph.D. Student in Economics · <a href="{{ site.affiliation_link }}">University of Virginia</a></p>
-      <p class="lede">I study how credit markets and financial institutions shape the transmission of monetary policy.</p>
-      <p class="fields"><span>Fields</span> Macroeconomics · Monetary Economics · Financial Intermediation</p>
-    </div>
-    <div class="portrait-wrap">
-      <img class="portrait" src="{{ site.avatar | relative_url }}" alt="Portrait of Varit (Paul) Bhanijkasem">
-      <div class="portrait-links" aria-label="CV, profiles and contact">
-        <a href="{{ site.cv_link | relative_url }}" aria-label="CV" title="CV"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></a>
-        <a href="{{ site.google_scholar }}" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar scholar" aria-hidden="true"></i></a>
-        <a href="{{ site.github_link }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-        <a href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
-        <a href="mailto:{{ site.email }}" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
-      </div>
-    </div>
-  </div>
-</section>
+<h1 class="visually-hidden">Varit (Paul) Bhanijkasem</h1>
 
-<section class="block" aria-labelledby="about-title">
+<section id="about" class="block" aria-labelledby="about-title">
   <div class="shell block-grid">
     <h2 id="about-title">About</h2>
     <div class="prose">
       <p>I am a Ph.D. student in Economics at the University of Virginia. Before beginning my doctoral studies, I worked as a Senior Economist at the Bank of Thailand.</p>
       <p>My research sits at the intersection of macroeconomics and finance, with a particular focus on macro-financial linkages, credit markets, and the role of non-bank financial institutions in monetary transmission.</p>
+      <p class="fields"><span>Fields</span> Macroeconomics · Monetary Economics · Financial Intermediation</p>
     </div>
   </div>
 </section>
@@ -76,7 +58,7 @@ description: Ph.D. student in Economics at the University of Virginia studying m
     <ol class="rows rows-compact">
       <li><time class="when" datetime="2025-08">Aug 2025</time><p>Joined the Ph.D. in Economics program at the University of Virginia.</p></li>
       <li><time class="when" datetime="2025-07">Jul 2025</time><p>Presented research on SME credit rationing at the PIER research workshop.</p></li>
-      <li><time class="when" datetime="2024-07">Jul 2024</time><p>Concluded four years of central banking experience at the Bank of Thailand.</p></li>
+      <li><time class="when" datetime="2025-07">Jul 2025</time><p>Concluded four years of central banking experience at the Bank of Thailand.</p></li>
     </ol>
   </div>
 </section>

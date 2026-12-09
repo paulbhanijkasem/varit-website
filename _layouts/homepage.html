@@ -12,7 +12,9 @@
     <meta property="og:title" content="{{ page.title | default: site.title }}">
     <meta property="og:description" content="{{ page.description | default: site.description }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ site.avatar | absolute_url }}">
     <link rel="icon" href="{{ site.favicon | relative_url }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ site.apple_touch_icon | relative_url }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -24,21 +26,46 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell nav-wrap">
-        <a class="wordmark" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">VB</a>
         <nav aria-label="Primary navigation">
           <a href="{{ '/' | relative_url }}#research">Research</a>
           <a href="{{ '/' | relative_url }}#experience">Experience</a>
-          <a href="{{ '/notes/' | relative_url }}">Notes</a>
+          <a href="{{ '/notes/' | relative_url }}"{% if page.url contains '/notes/' %} aria-current="page"{% endif %}>Notes</a>
           <a href="{{ site.cv_link | relative_url }}">CV</a>
         </nav>
       </div>
     </header>
-    <main id="main">{{ content }}</main>
-    <footer class="site-footer">
-      <div class="shell footer-inner">
-        <p>{{ site.title }} · Department of Economics, University of Virginia</p>
-        <p><a href="mailto:{{ site.uva_email }}">{{ site.uva_email }}</a></p>
+    <div class="layout">
+      <aside class="sidebar" aria-label="Profile">
+        <div class="sidebar-inner">
+          <a class="sidebar-portrait" href="{{ '/' | relative_url }}" aria-label="Home">
+            <img src="{{ site.avatar | relative_url }}" alt="Portrait of Varit (Paul) Bhanijkasem">
+          </a>
+          <div class="sidebar-id">
+            <a class="sidebar-name" href="{{ '/' | relative_url }}">Varit <span>(Paul)</span> Bhanijkasem</a>
+            <p class="sidebar-role">{{ site.position }}<br><a href="{{ site.affiliation_link }}">{{ site.affiliation }}</a></p>
+            <p class="sidebar-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Charlottesville, VA</p>
+          </div>
+
+          <ul class="sidebar-links" aria-label="CV, profiles and contact">
+            <li><a href="mailto:{{ site.uva_email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Email</span></a></li>
+            <li><a href="{{ site.cv_link | relative_url }}"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>CV</span></a></li>
+            <li><a href="{{ site.google_scholar }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Google Scholar</span></a></li>
+            <li><a href="{{ site.github_link }}" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a></li>
+            <li><a href="{{ site.linkedin }}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a></li>
+          </ul>
+
+        </div>
+      </aside>
+
+      <div class="main-col">
+        <main id="main">{{ content }}</main>
+        <footer class="site-footer">
+          <p>© {{ site.time | date: '%Y' }} {{ site.title }} · Last updated {{ site.time | date: '%B %Y' }}</p>
+          <p><a href="mailto:{{ site.uva_email }}">{{ site.uva_email }}</a></p>
+        </footer>
       </div>
-    </footer>
+    </div>
+
   </body>
 </html>
