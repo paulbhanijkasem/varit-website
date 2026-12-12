@@ -10,8 +10,7 @@ description: Ph.D. student in Economics at the University of Virginia studying m
   <div class="shell block-grid">
     <h2 id="about-title">About</h2>
     <div class="prose">
-      <p>I am a Ph.D. student in Economics at the University of Virginia. Before beginning my doctoral studies, I worked as a Senior Economist at the Bank of Thailand.</p>
-      <p>My research sits at the intersection of macroeconomics and finance, with a particular focus on macro-financial linkages, credit markets, and the role of non-bank financial institutions in monetary transmission.</p>
+      <p>I am a Ph.D. student in Economics at the University of Virginia, working on <span class="nowrap">macro-finance</span>: how monetary policy reaches credit markets, and the role non-bank lenders play along the way. Before UVA, I spent four years as a Senior Economist at the Bank of Thailand.</p>
       <p class="fields"><span>Fields</span> Macroeconomics · Monetary Economics · Financial Intermediation</p>
     </div>
   </div>

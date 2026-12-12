@@ -4,6 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fbfaf7">
+    <script>
+      (function () {
+        var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1b1d26');
+      })();
+    </script>
     <title>{{ page.title | default: site.title }}{% unless page.url == '/' %} · {{ site.title }}{% endunless %}</title>
     <meta name="description" content="{{ page.description | default: site.description }}">
     <meta name="keywords" content="{{ site.keywords }}">
@@ -17,7 +25,7 @@
     <link rel="apple-touch-icon" href="{{ site.apple_touch_icon | relative_url }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -27,12 +35,29 @@
     <header class="site-header">
       <div class="shell nav-wrap">
         <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">VB</a>
-        <nav aria-label="Primary navigation">
-          <a href="{{ '/' | relative_url }}#research">Research</a>
-          <a href="{{ '/' | relative_url }}#experience">Experience</a>
-          <a href="{{ '/notes/' | relative_url }}"{% if page.url contains '/notes/' %} aria-current="page"{% endif %}>Notes</a>
-          <a href="{{ site.cv_link | relative_url }}">CV</a>
-        </nav>
+        <div class="nav-actions">
+          <nav aria-label="Primary navigation">
+            <a href="{{ '/' | relative_url }}#research">Research</a>
+            <a href="{{ '/' | relative_url }}#experience">Experience</a>
+            <a href="{{ '/notes/' | relative_url }}"{% if page.url contains '/notes/' %} aria-current="page"{% endif %}>Notes</a>
+            <a href="{{ site.cv_link | relative_url }}" target="_blank" rel="noopener">CV<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
+          </nav>
+          <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <mask id="moon-mask">
+                <rect x="-6" y="-6" width="36" height="36" fill="#fff"/>
+                <circle class="moon-shadow" cx="17" cy="7" r="7.5" fill="#000"/>
+              </mask>
+              <circle class="sun-core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#moon-mask)"/>
+              <g class="sun-rays" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                <line x1="19.5" y1="12" x2="22" y2="12"/><line x1="17.3" y1="17.3" x2="19.07" y2="19.07"/>
+                <line x1="12" y1="19.5" x2="12" y2="22"/><line x1="6.7" y1="17.3" x2="4.93" y2="19.07"/>
+                <line x1="4.5" y1="12" x2="2" y2="12"/><line x1="6.7" y1="6.7" x2="4.93" y2="4.93"/>
+                <line x1="12" y1="4.5" x2="12" y2="2"/><line x1="17.3" y1="6.7" x2="19.07" y2="4.93"/>
+              </g>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
     <div class="layout">
@@ -43,13 +68,20 @@
           </a>
           <div class="sidebar-id">
             <a class="sidebar-name" href="{{ '/' | relative_url }}">Varit <span>(Paul)</span> Bhanijkasem</a>
-            <p class="sidebar-role">{{ site.position }}<br><a href="{{ site.affiliation_link }}">{{ site.affiliation }}</a></p>
+            <p class="sidebar-role">{{ site.position }}, <a href="{{ site.affiliation_link }}">{{ site.affiliation_short }}</a></p>
+            {% if site.previous_position %}<p class="sidebar-prev">{{ site.previous_position }}</p>{% endif %}
             <p class="sidebar-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Charlottesville, VA</p>
           </div>
 
-          <ul class="sidebar-links" aria-label="CV, profiles and contact">
+          <a class="cv-button" href="{{ site.cv_link | relative_url }}" target="_blank" rel="noopener">
+            <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+            <span>View CV</span>
+            {% if site.cv_updated %}<span class="cv-button-meta">Updated {{ site.cv_updated }}</span>{% endif %}
+            <span class="visually-hidden">, PDF, opens in a new tab</span>
+          </a>
+
+          <ul class="sidebar-links" aria-label="Profiles and contact">
             <li><a href="mailto:{{ site.uva_email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Email</span></a></li>
-            <li><a href="{{ site.cv_link | relative_url }}"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>CV</span></a></li>
             <li><a href="{{ site.google_scholar }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Google Scholar</span></a></li>
             <li><a href="{{ site.github_link }}" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a></li>
             <li><a href="{{ site.linkedin }}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a></li>
@@ -67,5 +99,7 @@
       </div>
     </div>
 
+    <script src="{{ '/assets/js/typer.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+    <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   </body>
 </html>
