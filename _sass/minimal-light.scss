@@ -49,7 +49,8 @@ h1, h2, h3, .paper-title, .interests dt, .rows strong { text-wrap:balance; }
 .nav-actions { display:flex; align-items:center; gap:24px; }
 
 /* Theme toggle: the sun's rays fold away and a shadow slides across the disc to leave a crescent moon */
-.theme-toggle { display:inline-grid; place-items:center; width:40px; height:40px; margin:-10px -8px -10px 0; padding:0; border:0; border-radius:50%; background:transparent; color:var(--ink); cursor:pointer; transition:background-color .2s ease, color .2s ease; }
+/* Nudged up 2px so the icon centres on the capital letters of the menu, not on the text box */
+.theme-toggle { position:relative; top:-2px; display:inline-grid; place-items:center; width:40px; height:40px; margin:-10px -8px -10px 0; padding:0; border:0; border-radius:50%; background:transparent; color:var(--ink); cursor:pointer; transition:background-color .2s ease, color .2s ease; }
 .theme-toggle[hidden] { display:none; }
 .theme-toggle:hover, .theme-toggle:focus-visible { background:var(--tint); color:var(--icon-hover); }
 .theme-toggle:active { background:var(--tint-strong); }
